@@ -429,3 +429,154 @@ body > footer .at-copyright {
   body > footer .foot > div:first-child,
   body > footer .foot-grid > div:first-child { grid-column:auto !important; }
 }
+
+/* Mobile navigation refinement — keep product identity, make every link reachable */
+@media (max-width: 760px) {
+  body > header .wrap.nav,
+  body > header .container.navbar,
+  body > header.top > .wrap,
+  body > header > .wrap {
+    width: calc(100% - 28px) !important;
+    min-height: 0 !important;
+    margin-inline: auto !important;
+    padding-block: 10px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 8px 12px !important;
+  }
+
+  body > header .wrap.nav > .brand,
+  body > header .container.navbar > .brand,
+  body > header.top > .wrap > img,
+  body > header.top > .wrap > b {
+    order: 1 !important;
+    flex: 0 0 auto !important;
+  }
+
+  body > header .wrap.nav > .actions {
+    order: 2 !important;
+    margin-inline-start: auto !important;
+  }
+
+  body > header .wrap.nav > nav,
+  body > header .container.navbar > nav,
+  body > header.top > .wrap > nav,
+  body > header > .wrap > nav {
+    order: 3 !important;
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 2px 0 0 !important;
+    padding: 4px 0 8px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    white-space: nowrap !important;
+  }
+
+  body > header .wrap.nav > nav::-webkit-scrollbar,
+  body > header .container.navbar > nav::-webkit-scrollbar,
+  body > header.top > .wrap > nav::-webkit-scrollbar,
+  body > header > .wrap > nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  body > header .wrap.nav > nav a,
+  body > header .wrap.nav > nav button,
+  body > header .container.navbar > nav a,
+  body > header .container.navbar > nav button,
+  body > header.top > .wrap > nav a,
+  body > header.top > .wrap > nav button,
+  body > header > .wrap > nav a,
+  body > header > .wrap > nav button {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 42px !important;
+    padding: 9px 13px !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    touch-action: pan-x;
+  }
+
+  /* Do not remove LeenCare navigation links on narrow screens. */
+  body > header.top > .wrap > nav a.hide {
+    display: inline-flex !important;
+  }
+
+  /* Keep language / download actions visible beside the brand on compact screens. */
+  body > header .wrap.nav > .actions .btn,
+  body > header .wrap.nav > .actions .lang {
+    min-height: 40px !important;
+    padding: 8px 11px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Legal pages use the same scrollable navigation without changing their content. */
+  body.at-legal-page > header .at-legal-head-inner,
+  body > header > .wrap:has(> .brand + nav) {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  body.at-legal-page > header .at-legal-head-inner > nav,
+  body > header > .wrap:has(> .brand + nav) > nav {
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    margin: 4px 0 0 !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px !important;
+  }
+
+  body.at-legal-page > header .at-legal-head-inner > nav a,
+  body > header > .wrap:has(> .brand + nav) > nav a,
+  body.at-legal-page > header .at-legal-head-inner > nav button,
+  body > header > .wrap:has(> .brand + nav) > nav button {
+    flex: 0 0 auto !important;
+    min-height: 42px !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (max-width: 420px) {
+  body > header .wrap.nav,
+  body > header .container.navbar,
+  body > header.top > .wrap,
+  body > header > .wrap {
+    width: calc(100% - 24px) !important;
+    gap: 7px 9px !important;
+  }
+  body > header .wrap.nav > nav a,
+  body > header .wrap.nav > nav button,
+  body > header .container.navbar > nav a,
+  body > header .container.navbar > nav button,
+  body > header.top > .wrap > nav a,
+  body > header.top > .wrap > nav button,
+  body > header > .wrap > nav a,
+  body > header > .wrap > nav button {
+    padding-inline: 11px !important;
+    font-size: 13px !important;
+  }
+}
