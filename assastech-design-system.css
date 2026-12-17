@@ -165,3 +165,20 @@ footer a:hover { color: #13b8e8 !important; }
   .at-contact-line strong { width: 100%; }
   .at-copyright { font-size: 11px; }
 }
+
+
+/* Keep the same usable navigation layout across desktop and mobile */
+header .nav, header .navbar, header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+}
+header nav, header .links {
+  display: flex !important; align-items: center; justify-content: flex-end;
+  gap: 8px 12px; flex-wrap: wrap;
+}
+header nav a, header .links a { display: inline-flex !important; align-items: center; }
+@media(max-width:850px) {
+  header .nav, header .navbar, header .wrap { padding-block: 8px; }
+  header nav, header .links { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; }
+  header nav a, header .links a { display: inline-flex !important; flex: 0 0 auto; font-size: 12px; }
+}
