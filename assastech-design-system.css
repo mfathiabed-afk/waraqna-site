@@ -182,3 +182,30 @@ header nav a, header .links a { display: inline-flex !important; align-items: ce
   header nav, header .links { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; }
   header nav a, header .links a { display: inline-flex !important; flex: 0 0 auto; font-size: 12px; }
 }
+
+
+/* Match header proportions and footer columns across product sites */
+header > .wrap, header > .container, header .wrap, header .container {
+  width: min(1160px, calc(100% - 40px));
+  max-width: 1160px; margin-inline: auto;
+}
+header img {
+  width: 46px !important; height: 46px !important;
+  object-fit: contain; border-radius: 12px; background: #fff; padding: 3px;
+}
+header .brand > span, header .brand strong, header b {
+  font-size: 20px !important; font-weight: 800 !important; line-height: 1.2;
+}
+header .brand small { display: block; font-size: 10px !important; letter-spacing: .8px; }
+footer { padding: 42px 0 0 !important; }
+footer .foot, footer .foot-grid {
+  width: min(1160px, calc(100% - 40px));
+  margin-inline: auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px;
+}
+footer .foot h4, footer .foot-grid h4 { margin: 0 0 10px; }
+footer .foot a, footer .foot-grid a { display: block; margin: 7px 0; }
+@media(max-width:700px) {
+  footer .foot, footer .foot-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  footer .foot > div:first-child, footer .foot-grid > div:first-child { grid-column: 1 / -1; }
+}
