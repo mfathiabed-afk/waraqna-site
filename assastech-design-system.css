@@ -1,0 +1,49 @@
+/* AssasTech ITS shared design system — aligned with the corporate website */
+:root {
+  --at-navy: #071a35;
+  --at-navy-2: #0c2c55;
+  --at-blue: #087fc4;
+  --at-cyan: #13b8e8;
+  --at-surface: #f4f8fc;
+  --at-ink: #152238;
+  --at-muted: #66758b;
+  --at-line: #e4ebf2;
+  --at-radius: 18px;
+  --at-shadow: 0 18px 50px rgba(7,26,53,.12);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; line-height: 1.7; text-rendering: optimizeLegibility; }
+img { max-width: 100%; }
+.wrap, .container { width: min(1160px, calc(100% - 36px)); margin-inline: auto; }
+header {
+  background: linear-gradient(115deg, var(--at-navy), var(--at-navy-2) 72%, var(--at-blue)) !important;
+  color: #fff !important; border-bottom: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 8px 26px rgba(7,26,53,.14);
+}
+header a { color: inherit; }
+header nav a { color: #e3eff9 !important; text-decoration: none; transition: color .18s ease, opacity .18s ease; }
+header nav a:hover { color: #fff !important; }
+.at-site-head nav {
+  width: min(1160px, calc(100% - 36px)); margin-inline: auto; padding: 13px 0;
+  display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
+  font-size: 14px; font-weight: 600;
+}
+footer {
+  background: var(--at-navy) !important; color: #c8d9e8 !important;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+footer a { color: #d7e6f2 !important; }
+footer a:hover { color: #fff !important; }
+.at-site-footer { margin-top: 42px; padding: 22px 18px; text-align: center; font-size: 13px; }
+button, .btn, .button, a.button {
+  border-radius: 12px; transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+button:hover, .btn:hover, .button:hover, a.button:hover { transform: translateY(-1px); }
+.card, .gallery-card, .gallerycard, .feature-card, .security-card { border-radius: var(--at-radius); }
+:focus-visible { outline: 3px solid var(--at-cyan); outline-offset: 3px; }
+@media (max-width: 640px) { .at-site-head nav { gap: 9px 14px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
