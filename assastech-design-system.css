@@ -209,3 +209,223 @@ footer .foot a, footer .foot-grid a { display: block; margin: 7px 0; }
   footer .foot, footer .foot-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
   footer .foot > div:first-child, footer .foot-grid > div:first-child { grid-column: 1 / -1; }
 }
+
+
+/* Homepage system refresh — consistent geometry, distinct product identity */
+:root {
+  --at-header-height: 78px;
+  --at-shell-width: 1160px;
+}
+body > header,
+body > .top {
+  min-height:var(--at-header-height) !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+}
+body > header > .wrap,
+body > header > .container,
+body > header .wrap.nav,
+body > header .container.navbar,
+body > .top > .wrap,
+body > .top > .container {
+  width:min(var(--at-shell-width),calc(100% - 48px)) !important;
+  max-width:var(--at-shell-width) !important;
+  min-height:var(--at-header-height) !important;
+  margin-inline:auto !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:20px !important;
+  flex-wrap:nowrap !important;
+  box-sizing:border-box !important;
+}
+body > header nav,
+body > .top nav {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:6px 10px !important;
+  flex-wrap:nowrap !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+}
+body > header nav a,
+body > .top nav a {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:38px !important;
+  padding:8px 11px !important;
+  border-radius:10px !important;
+  font-size:14px !important;
+  line-height:1.25 !important;
+  white-space:nowrap !important;
+}
+body > header .brand,
+body > .top .brand,
+body > .top .wrap > img {
+  flex:0 0 auto !important;
+}
+body > header .brand img,
+body > .top .brand img,
+body > .top .wrap > img {
+  width:46px !important;
+  height:46px !important;
+  object-fit:contain !important;
+  border-radius:11px !important;
+  background:#fff !important;
+  padding:3px !important;
+  box-sizing:border-box !important;
+}
+body > header .brand,
+body > header .brand > span,
+body > header .brand strong,
+body > .top .brand,
+body > .top .wrap > b {
+  color:#fff !important;
+}
+body > header .brand small,
+body > .top .brand small {
+  color:#d8e8f5 !important;
+}
+body > header .lang,
+body > .top .lang {
+  min-height:38px !important;
+  padding:7px 14px !important;
+  border-radius:999px !important;
+  white-space:nowrap !important;
+}
+/* Keep each hero's own art and accent colors, align its content shell */
+.hero > .wrap,
+.hero > .container,
+main > .hero > .wrap,
+main > .hero > .container {
+  width:min(var(--at-shell-width),calc(100% - 48px)) !important;
+  max-width:var(--at-shell-width) !important;
+  margin-inline:auto !important;
+}
+.hero-grid {
+  align-items:center;
+}
+/* Identical footer grid, spacing and typography across all product homepages */
+body > footer {
+  width:100% !important;
+  box-sizing:border-box !important;
+  padding:42px 24px 0 !important;
+  background:#071a35 !important;
+  color:#d7e6f2 !important;
+}
+body > footer > .wrap,
+body > footer > .container {
+  width:min(var(--at-shell-width),100%) !important;
+  max-width:var(--at-shell-width) !important;
+  margin-inline:auto !important;
+}
+body > footer .foot,
+body > footer .foot-grid {
+  width:100% !important;
+  max-width:100% !important;
+  margin:0 auto !important;
+  display:grid !important;
+  grid-template-columns:minmax(0,2fr) minmax(150px,1fr) minmax(150px,1fr) !important;
+  align-items:start !important;
+  gap:30px !important;
+}
+body > footer .foot h4,
+body > footer .foot-grid h4 {
+  margin:0 0 12px !important;
+  color:#fff !important;
+  font-size:18px !important;
+  line-height:1.35 !important;
+}
+body > footer .foot-brand {
+  color:#fff !important;
+  font-size:20px !important;
+  font-weight:800 !important;
+  line-height:1.35 !important;
+  margin:0 0 12px !important;
+}
+body > footer .foot p,
+body > footer .foot-grid p {
+  max-width:480px;
+  margin:0 !important;
+  color:#c8d9e8 !important;
+  line-height:1.75 !important;
+}
+body > footer .foot a,
+body > footer .foot-grid a {
+  display:block !important;
+  width:max-content;
+  max-width:100%;
+  margin:8px 0 !important;
+  color:#d7e6f2 !important;
+  text-decoration:none !important;
+  line-height:1.5 !important;
+}
+body > footer .foot a:hover,
+body > footer .foot-grid a:hover {
+  color:#13b8e8 !important;
+  text-decoration:underline !important;
+}
+body > footer .at-contact-line {
+  width:100%;
+  margin:28px auto 0 !important;
+}
+body > footer .at-copyright {
+  width:100%;
+  margin:0 auto !important;
+}
+@media(max-width:1000px) {
+  body > header > .wrap,
+  body > header > .container,
+  body > header .wrap.nav,
+  body > header .container.navbar,
+  body > .top > .wrap,
+  body > .top > .container {
+    width:calc(100% - 32px) !important;
+    gap:12px !important;
+  }
+  body > header nav,
+  body > .top nav { gap:4px 6px !important; }
+  body > header nav a,
+  body > .top nav a { padding:7px 8px !important; font-size:13px !important; }
+}
+@media(max-width:760px) {
+  body > header > .wrap,
+  body > header > .container,
+  body > header .wrap.nav,
+  body > header .container.navbar,
+  body > .top > .wrap,
+  body > .top > .container {
+    min-height:0 !important;
+    padding-block:10px !important;
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    flex-wrap:wrap !important;
+  }
+  body > header nav,
+  body > .top nav {
+    width:100% !important;
+    justify-content:flex-start !important;
+    flex-wrap:wrap !important;
+    overflow:visible !important;
+  }
+  body > footer .foot,
+  body > footer .foot-grid {
+    grid-template-columns:1fr 1fr !important;
+    gap:22px !important;
+  }
+  body > footer .foot > div:first-child,
+  body > footer .foot-grid > div:first-child {
+    grid-column:1/-1 !important;
+  }
+}
+@media(max-width:480px) {
+  body > footer { padding:32px 18px 0 !important; }
+  body > footer .foot,
+  body > footer .foot-grid { grid-template-columns:1fr !important; gap:18px !important; }
+  body > footer .foot > div:first-child,
+  body > footer .foot-grid > div:first-child { grid-column:auto !important; }
+}
