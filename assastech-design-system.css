@@ -694,3 +694,17 @@ body > footer .at-copyright {
     order:4 !important;
   }
 }
+
+/* Higher-specificity override for the LeenCare .top header */
+@media (max-width:760px) {
+  body > header.top > .wrap > nav { display:none !important; }
+  body > header.top.mobile-menu-open > .wrap > nav { display:flex !important; }
+  body > header.top > .wrap > nav a,
+  body > header.top > .wrap > nav button {
+    display:flex !important;
+    width:100% !important;
+    min-height:44px !important;
+    justify-content:flex-start !important;
+    white-space:normal !important;
+  }
+}
