@@ -34,11 +34,12 @@ footer{background:#062f37;color:#c1d7d6;padding:45px 0 25px}.foot-grid{display:g
 @media(max-width:850px){nav{gap:10px}nav a{display:none}.hero-grid{grid-template-columns:1fr;gap:20px;padding:55px 0}.hero-visual{min-height:390px}.trust-row{grid-template-columns:repeat(2,1fr)}.problem-grid,.feature-grid{grid-template-columns:repeat(2,1fr)}.gallery-grid{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.container{width:min(100% - 28px,1160px)}.navbar{min-height:66px}.brand img{width:40px;height:40px}.brand strong{font-size:20px}.hero-grid{padding:42px 0 52px}.hero p{font-size:15px}.hero-visual{min-height:340px}.phone{width:220px}.float-card.one{right:-2px;top:35px}.float-card.two{left:-2px;bottom:35px}.trust-row{gap:10px}.trust-item{font-size:11px}section{padding:62px 0}.problem-grid,.feature-grid,.showcase,.security-grid{grid-template-columns:1fr}.showcase{gap:8px;margin-bottom:35px}.showcase:nth-child(odd) .shot{order:0}.shot{min-height:300px}.shot img{max-height:400px}.show-copy{padding:10px 5px}.show-copy h3{font-size:23px}.gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px}.gallery-card img{height:220px}.steps{grid-template-columns:repeat(2,1fr)}.foot-grid{grid-template-columns:1fr 1fr}.foot-grid>div:first-child{grid-column:1/-1}.cta-box h2{font-size:25px}}
  .hero-visual{isolation:isolate}.float-card{z-index:3}.phone{position:relative;z-index:1}.float-card.one{right:-8px;top:55px;max-width:178px} </style>
-<link rel="stylesheet" href="assastech-design-system.css?v=20261217-nav1">
+<link rel="stylesheet" href="assastech-design-system.css?v=20261217-menu1">
 </head>
 <body>
 <header class="top"><div class="container navbar">
 <a class="brand" href="./"><img src="logo.png" alt="Waraqna"><span><strong><span class="ar">ورقنا</span><span class="en">Waraqna</span></strong><small>FAMILY DOCUMENT ORGANIZER</small></span></a>
+<button class="at-mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileMenu(this)"><span class="at-menu-icon" aria-hidden="true">☰</span></button>
 <nav><a href="https://assastech.net/" target="_blank" rel="noopener"><span class="ar">AssasTech ITS</span><span class="en">AssasTech ITS</span></a><a href="#features"><span class="ar">المميزات</span><span class="en">Features</span></a><a href="#screens"><span class="ar">صور التطبيق</span><span class="en">Screenshots</span></a><a href="#privacy"><span class="ar">الخصوصية</span><span class="en">Privacy</span></a><a href="privacy.html"><span class="ar">السياسة</span><span class="en">Policy</span></a><button class="lang" type="button"><span class="ar">English</span><span class="en">عربي</span></button></nav>
 </div></header>
 <div class="hero"><div class="container hero-grid"><div>
@@ -116,4 +117,28 @@ footer{background:#062f37;color:#c1d7d6;padding:45px 0 25px}.foot-grid{display:g
 <script>
 (function(){var h=document.documentElement;function set(l){l=l==="en"?"en":"ar";h.lang=l;h.dir=l==="ar"?"rtl":"ltr";try{localStorage.setItem("wq-lang",l)}catch(e){}}var q=new URLSearchParams(location.search).get("lang"),s=null;try{s=localStorage.getItem("wq-lang")}catch(e){}set(q||s||((navigator.language||"ar").slice(0,2)==="en"?"en":"ar"));document.querySelectorAll(".lang").forEach(function(b){b.addEventListener("click",function(){set(h.lang==="ar"?"en":"ar")})})})();
 </script>
+
+<script>
+function toggleMobileMenu(button) {
+  const header = button.closest('header');
+  if (!header) return;
+  const isOpen = header.classList.toggle('mobile-menu-open');
+  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  button.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  const icon = button.querySelector('.at-menu-icon');
+  if (icon) icon.textContent = isOpen ? '×' : '☰';
+}
+document.addEventListener('click', function(event) {
+  const link = event.target.closest('header.mobile-menu-open nav a');
+  if (!link) return;
+  const header = link.closest('header');
+  const button = header && header.querySelector('.at-mobile-menu-toggle');
+  if (button) toggleMobileMenu(button);
+});
+document.addEventListener('keydown', function(event) {
+  if (event.key !== 'Escape') return;
+  document.querySelectorAll('header.mobile-menu-open .at-mobile-menu-toggle').forEach(toggleMobileMenu);
+});
+</script>
+
 </body></html>
