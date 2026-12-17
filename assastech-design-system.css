@@ -47,3 +47,55 @@ button:hover, .btn:hover, .button:hover, a.button:hover { transform: translateY(
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Shared navigation, hover contrast, and footer contact treatment */
+header .brand, header .brand strong, header .brand span { color: #fff !important; }
+header .brand small { color: #d5e5f3 !important; }
+header nav a:hover:not(.lang):not(.btn):not(.button) {
+  color: var(--at-cyan) !important;
+  background-color: rgba(19,184,232,.12);
+}
+header nav a.on, header nav a.active, header nav a[aria-current="page"] {
+  color: var(--at-navy) !important;
+  background: #fff !important;
+}
+.at-site-head {
+  min-height: 76px; padding: 0 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+.at-site-head nav {
+  width: min(1160px, 100%); min-height: 68px; padding: 12px 0;
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px 16px; flex-wrap: wrap; line-height: 1.35;
+}
+.at-site-head nav a {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #e3eff9 !important; padding: 9px 12px; border-radius: 10px;
+  white-space: nowrap;
+}
+.at-site-head nav a:hover {
+  color: var(--at-navy) !important; background: #eaf7fc !important;
+}
+.at-site-head nav a.on, .at-site-head nav a.active,
+.at-site-head nav a[aria-current="page"] {
+  color: var(--at-navy) !important; background: #fff !important;
+}
+.at-contact-line {
+  margin: 20px 0 0; padding: 16px 12px 0;
+  border-top: 1px solid rgba(255,255,255,.16);
+  color: #d7e6f2; text-align: center; font-size: 13px;
+  line-height: 1.8;
+}
+.at-contact-line a { color: #fff !important; text-decoration: none; font-weight: 700; }
+.at-contact-line a:hover { color: var(--at-cyan) !important; text-decoration: underline; }
+footer { background: var(--at-navy) !important; color: #d7e6f2 !important; }
+footer h4, footer .foot-brand { color: #fff !important; }
+footer p { color: #c8d9e8 !important; }
+footer a { color: #d7e6f2 !important; }
+footer a:hover { color: var(--at-cyan) !important; }
+@media (max-width: 640px) {
+  .at-site-head { padding: 8px 12px; }
+  .at-site-head nav { min-height: 0; gap: 7px; }
+  .at-site-head nav a { padding: 7px 9px; font-size: 12px; }
+  .at-contact-line { font-size: 12px; }
+}
